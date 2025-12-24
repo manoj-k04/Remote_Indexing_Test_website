@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Demo Website - BrowserStack Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip to main content link for keyboard accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header role="banner">
+        <h1>Welcome to Our Demo Website</h1>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main role="main" id="main-content">
+        <section id="home">
+            <h2>Home Section</h2>
+            <p>This is a demo website for accessibility testing purposes. We follow design system principles and WCAG guidelines.</p>
+            
+            <!-- Accessible card component -->
+            <article class="card" role="article">
+                <img src="https://via.placeholder.com/300x200" width="300" height="200" alt="Featured content placeholder image showing design preview">
+                <h3>Featured Content</h3>
+                <p>Check out our amazing content below!</p>
+            </article>
+
+            <!-- Accessible form with proper labels -->
+            <form id="contact-form" aria-label="Contact form">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" aria-required="true" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" aria-required="true" required>
+                </div>
+                <button type="submit" class="btn btn-primary" onclick="submitForm(event)">Submit Form</button>
+            </form>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We are a company dedicated to creating accessible web experiences using design system tokens and best practices.</p>
+            
+            <!-- Accessible table with proper headers and caption -->
+            <table role="table" aria-label="Team members">
+                <caption>Our Team Members</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>Developer</td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>Designer</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Information</h2>
+            <a href="mailto:contact@example.com" aria-label="Send us an email at contact@example.com">Send us an email</a>
+            <p>Phone: <a href="tel:+1234567890" aria-label="Call us at 123-456-7890">123-456-7890</a></p>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 Demo Website. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault();
+            alert('Form submitted successfully!');
+            return false;
+        }
+    </script>
+</body>
+</html>
